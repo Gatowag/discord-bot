@@ -1,6 +1,5 @@
 require('dotenv').config({ quiet: true });
 const { Client, IntentsBitField } = require('discord.js');
-const { CommandHandler } = require('djs-commander');
 const mongoose = require('mongoose');
 const path = require('path');
 
@@ -33,10 +32,3 @@ const client = new Client({
 		console.log(`${timestamp} ERROR >!< Couldn't log in properly: ${error}`);
 	}
 })();
-
-new CommandHandler({
-	client,
-	commandsPath: path.join(__dirname, 'commands'),
-	eventsPath: path.join(__dirname, 'events'),
-	//testServer: '',
-});
