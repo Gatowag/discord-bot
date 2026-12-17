@@ -1,4 +1,6 @@
-# don't show .env, it has keys and sensitive info
+# don't show .env or config.json, it has keys and sensitive info
 .env
+config.json
 # don't include the modules folder which is packed with stuff
 node_modules/
+eslint.config.js
