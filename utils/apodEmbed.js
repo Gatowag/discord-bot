@@ -20,9 +20,9 @@ async function apodEmbed(dateIn, rand) {
 		diagnostics && console.log(`DIAG  |  rand: ${rand}`);
 
 		if (rand) {
-			const dStart = new Date("1995-06-16");
 			dateOut = `&date=${dISO.slice(0, 10)}`;
 			diagnostics && console.log('DIAG  |  starting random date generation');
+			const dStart = new Date('1995-06-16');
 			const dRand = new Date(+dStart + Math.random() * (tday - dStart));
 			const dISO = dRand.toISOString();
 			typeF = ' — random date';
