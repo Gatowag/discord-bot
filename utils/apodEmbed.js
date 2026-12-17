@@ -39,6 +39,7 @@ async function apodEmbed(dateIn, rand) {
 
 
 		diagnostics && console.log('DIAG  |  formatting text');
+		const copyright = stripHTML(data.copyright);
 		const imageFile = data.hdurl.slice(data.hdurl.lastIndexOf('/') + 1);
 		diagnostics && console.log(`DIAG  |  imageFile: ${imageFile}`);
 
@@ -57,8 +58,9 @@ async function apodEmbed(dateIn, rand) {
 					.setURL(data.permalink)
 					.setImage(`attachment://${imageFile}`)
 					.setColor(typeC)
-					.setFooter({ text: `©️ ${data.copyright.trim().replaceAll(' ,',',')}\n${data.date}${typeF}` }); // please keep this due to NASA's restrictions
-				
+					.setFooter({ text: `©️ ${copyright.trim().replaceAll(' ,', ',')}\n${data.date}${typeF}` });
+				// please keep this due to NASA's restrictions
+
 				console.log(`${timestamp()} APOD  ▢  embed created with image and copyright`);
 				return [embed, file];
 
@@ -86,7 +88,8 @@ async function apodEmbed(dateIn, rand) {
 						value: urlClean,
 						inline: false,
 					})
-					.setFooter({ text: `©️ ${data.copyright.trim().replaceAll(' ,',',')}\n${data.date}${typeF}` }); // please keep this due to NASA's restrictions
+					.setFooter({ text: `©️ ${copyright.trim().replaceAll(' ,', ',')}\n${data.date}${typeF}` });
+				// please keep this due to NASA's restrictions
 
 				console.log(`${timestamp()} APOD  ▢  embed created w/o image but with copyright`);
 				return [embed];
