@@ -6,20 +6,20 @@ const timestamp = require('../../utils/timestamp');
 module.exports = {
 	deleted: false,
 	data: new SlashCommandBuilder()
-	.setName('modify-level')
-	.setDescription('Change a user\'s reputation level.')
-	.addUserOption(option =>
-		option
-			.setName('user')
-			.setDescription('the user whose level you\'re changing')
-			.setRequired(true))
-	.addNumberOption((option) =>
-		option
-			.setName('amount')
-			.setDescription('how many levels you want to grant or revoke')
-			.setRequired(true)),
-	
 	run: async ({ interaction }) => {
+
+		.setName('modify-level')
+		.setDescription('Change a user\'s reputation level.')
+		.addUserOption(option =>
+			option
+				.setName('user')
+				.setDescription('the user whose level you\'re changing')
+				.setRequired(true))
+		.addNumberOption((option) =>
+			option
+				.setName('amount')
+				.setDescription('how many levels you want to grant or revoke')
+				.setRequired(true)),
 
 		const userVal = interaction.options.get('user').value;
 		const userName = await interaction.guild.members.fetch(userVal);
