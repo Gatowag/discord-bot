@@ -2,7 +2,9 @@ require('dotenv').config();
 const { AttachmentBuilder, EmbedBuilder } = require('discord.js');
 const { request } = require('undici');
 const timestamp = require('../utils/timestamp');
-const diagnostics = false;
+const shortenDate = require('../utils/dateShorten');
+const stripHTML = require('../utils/stripHTML');
+const diagnostics = true;
 
 async function apodEmbed(dateIn, rand) {
 
