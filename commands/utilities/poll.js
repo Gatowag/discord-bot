@@ -49,13 +49,13 @@ module.exports = {
 	run: async ({ interaction }) => {
 
 		const u = interaction.member.displayName;
-		diag && console.log(`\nDIAG  ▢  new poll started`);
+		diag && console.log('\nDIAG  ▢  new poll started');
 
 		try {
 			// notifies user "<application> is thinking..." and prevents error message that application did not respond
 			const loading = await interaction.deferReply({ ephemeral: true });
 
-			diag && console.log(`DIAG  |  init reply sent`);
+			diag && console.log('DIAG  |  init reply sent');
 
 			// get inputs
 			let c1 = interaction.options.get('choice1')?.value;
@@ -69,7 +69,7 @@ module.exports = {
 			// set up variables within which we build stuff
 			let pollPrompt, pollVoting, embedPrompt, embedVoting, descript;
 
-			diag && console.log(`DIAG  |  inputs and variables assigned`);
+			diag && console.log('DIAG  |  inputs and variables assigned');
 
 			// attach extra info to description field, if present
 			if (info) {
@@ -91,7 +91,7 @@ module.exports = {
 						iconURL: interaction.user.displayAvatarURL({ size: 256 }) })
 					.setColor(0x466df1)
 					.setImage(`attachment://${file.name}`)
-					.setFooter({ text: `Voting options are listed below. Only your latest vote is counted.` });
+					.setFooter({ text: 'Voting options are listed below. Only your latest vote is counted.' });
 
 				// send msg with fully-formed image/prompt embed and another msg as placeholder for voting
 				pollPrompt = await interaction.channel.send({ embeds: [embedPrompt], files: [file] });
@@ -101,8 +101,8 @@ module.exports = {
 				// start building the voting embed
 				embedVoting = new EmbedBuilder()
 					.setColor(0x466df1);
-					diag && console.log(`DIAG  |  image poll detected, both embeds sent, image embed complete`);
 
+				diag && console.log('DIAG  |  image poll detected, both embeds sent, image embed complete');
 
 			// run as text poll (1 embed)
 			} else {
@@ -117,9 +117,9 @@ module.exports = {
 						name: `poll created by ${interaction.member.displayName}`,
 						iconURL: interaction.user.displayAvatarURL({ size: 256 }) })
 					.setColor(0x466df1)
-					.setFooter({ text: `Only your latest vote is counted.` });
-					diag && console.log(`DIAG  |  text poll detected, voting embed sent`);
+					.setFooter({ text: 'Only your latest vote is counted.' });
 
+				diag && console.log('DIAG  |  text poll detected, voting embed sent');
 			};
 
 			// fill data in the poll schema to ready for database
@@ -133,7 +133,7 @@ module.exports = {
 			// send data to database
 			await newPoll.save();
 
-			diag && console.log(`DIAG  |  data has been saved to database`);
+			diag && console.log('DIAG  |  data has been saved to database');
 
 			// prep for button creation
 			const optionArr = [c1, c2, c3, c4];
@@ -152,22 +152,22 @@ module.exports = {
 			}
 
 			// custom format buttons for a yes/no poll
-			if (c1 === `Yes` && c2 === `No`) {
+			if (c1 === 'Yes' && c2 === 'No') {
 				buttonArr[0].setLabel('Yes').setStyle(ButtonStyle.Success);
 				buttonArr[1].setLabel('No').setStyle(ButtonStyle.Danger);
 			};
 
-			diag && console.log(`DIAG  |  buttons created`);
+			diag && console.log('DIAG  |  buttons created');
 
 			// update the voting message with the completed embed and buttons
 			await pollVoting.edit({ embeds: [embedVoting], components: [buttonRow] });
 
-			diag && console.log(`DIAG  |  voting embed updated`);
+			diag && console.log('DIAG  |  voting embed updated');
 
 			// removes thinking message
 			await loading.delete();
 
-			diag && console.log(`DIAG  |  init reply deleted\nDIAG  ▨  finished\n`);
+			diag && console.log('DIAG  |  init reply deleted\nDIAG  ▨  finished\n');
 
 			console.log(`${timestamp()} POLL ___ ${u} successfully created a poll: ${question}`);
 

@@ -61,8 +61,8 @@ module.exports = {
 				await newLevel.save();
 
 				interaction.reply({
-					content: `You weren't in the system, but have now been initialized.`,
 					ephemeral: true
+					content: 'You weren\'t in the system, but have now been initialized.',
 				});
 			}
 

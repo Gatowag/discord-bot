@@ -6,15 +6,15 @@ const diagnostics = false;
 
 async function apodEmbed(dateIn, rand) {
 
-	/* --- */ diagnostics && console.log(`DIAG  ▢  starting apod embed creation`);
+	diagnostics && console.log('DIAG  ▢  starting apod embed creation');
 	try {
-		let typeF = ` — today's post`, typeC = 0x0165b3;
+		let typeF = ' — today\'s post', typeC = 0x0165b3;
 		let dateOut;
 		(!dateIn) ? (dateOut = "") : (dateOut = `&date=${dateIn}`);
 
-		/* --- */ diagnostics && console.log(`DIAG  |  date variables declared`);
 		/* --- */ diagnostics && console.log(`DIAG  |  dateIn: ${dateIn}`);
 		/* --- */ diagnostics && console.log(`DIAG  |  rand: ${rand}`);
+		diagnostics && console.log('DIAG  |  date variables declared');
 
 		if (rand) {
 			/* --- */ diagnostics && console.log(`DIAG  |  starting random date generation`);
@@ -23,18 +23,18 @@ async function apodEmbed(dateIn, rand) {
 			let dRand = new Date(+dStart + Math.random() * (dEnd - dStart));
 			let dISO = dRand.toISOString();
 			dateOut = `&date=${dISO.slice(0, 10)}`;
-			typeF = ` — random date`;
+			typeF = ' — random date';
 			typeC = 0xb65bd8;
 		};
 		/* --- */ diagnostics && console.log(`DIAG  |  dateOut: ${dateOut}`);
 
-		/* --- */ diagnostics && console.log(`DIAG  |  requesting NASA API info`);
 		let apodResponse = await request(`https://api.nasa.gov/planetary/apod?api_key=${process.env.NASA_API}${dateOut}&thumbs=True`);
 
-		/* --- */ diagnostics && console.log(`DIAG  |  parsing NASA API info`);
 		let data = await apodResponse.body.json();
 		/* --- */ diagnostics && console.log(`DIAG  ↓  creating permalink to post\n`);
 		let permaLink = `https://apod.nasa.gov/apod/ap${data.date.slice(2, 4) + data.date.slice(5, 7) + data.date.slice(8)}.html`;
+		diagnostics && console.log('DIAG  |  requesting NASA API info');
+		diagnostics && console.log('DIAG  |  parsing NASA API info');
 
 
 
