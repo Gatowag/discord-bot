@@ -39,6 +39,7 @@ async function apodEmbed(dateIn, rand) {
 
 
 		diagnostics && console.log('DIAG  |  formatting text');
+		const explanation = stripHTML(data.explanation, 'convert');
 		const copyright = stripHTML(data.copyright);
 		const imageFile = data.hdurl.slice(data.hdurl.lastIndexOf('/') + 1);
 		diagnostics && console.log(`DIAG  |  imageFile: ${imageFile}`);
@@ -54,8 +55,8 @@ async function apodEmbed(dateIn, rand) {
 				const file = new AttachmentBuilder(`${data.hdurl}`);
 				const embed = new EmbedBuilder()
 					.setTitle(data.title)
-					.setDescription(data.explanation)
 					.setURL(data.permalink)
+					.setDescription(explanation)
 					.setImage(`attachment://${imageFile}`)
 					.setColor(typeC)
 					.setFooter({ text: `©️ ${copyright.trim().replaceAll(' ,', ',')}\n${data.date}${typeF}` });
@@ -79,8 +80,8 @@ async function apodEmbed(dateIn, rand) {
 				} else { urlClean = data.url; };
 				const embed = new EmbedBuilder()
 					.setTitle(data.title)
-					.setDescription(data.explanation)
 					.setURL(data.permalink)
+					.setDescription(explanation)
 					.setImage(`attachment://${imageFile}`)
 					.setColor(typeC)
 					.addFields({
@@ -102,8 +103,8 @@ async function apodEmbed(dateIn, rand) {
 
 			const embed = new EmbedBuilder()
 				.setTitle(data.title)
-				.setDescription(data.explanation)
 				.setURL(data.permalink)
+				.setDescription(explanation)
 				.setImage(`attachment://${imageFile}`)
 				.setColor(typeC)
 				.addFields({
@@ -124,8 +125,8 @@ async function apodEmbed(dateIn, rand) {
 
 			const embed = new EmbedBuilder()
 				.setTitle(data.title)
-				.setDescription(data.explanation)
 				.setURL(data.permalink)
+				.setDescription(explanation)
 				.setImage(`attachment://${imageFile}`)
 				.setColor(typeC)
 				.setFooter({ text: `${data.date}${typeF}` });
