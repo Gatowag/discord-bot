@@ -97,7 +97,7 @@ module.exports = {
 			// notifies user "<application> is thinking..." and prevents error message that application did not respond
 			const loading = await interaction.deferReply();
 
-			//get inputs
+			// get inputs
 			const eTitle = interaction.options.get('title').value;
 			const eUrl = interaction.options.get('url').value;
 			let eDescript = interaction.options.get('descript').value;
@@ -109,7 +109,8 @@ module.exports = {
 			const eAuthor = {
 				name: interaction.options.get('author')?.value,
 			};
-			//changes based on type of post
+
+			// changes based on type of post
 			let typeColor;
 			if (eType === false) {
 				typeColor = 14606046;
@@ -118,7 +119,7 @@ module.exports = {
 				eLevel = 'public';
 			};
 
-			//build embed
+			// build embed
 			const embed = new EmbedBuilder()
 				.setTitle(eTitle)
 				.setURL(eUrl)

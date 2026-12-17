@@ -42,9 +42,9 @@ module.exports = {
 				.setDescription('upload an image attachment?')),
 
 	/**
-	 * 
+	 *
 	 * @param {Object} param0
-	 * @param {ChatInputCommandInteraction} param0.interaction 
+	 * @param {ChatInputCommandInteraction} param0.interaction
 	 */
 	run: async ({ interaction }) => {
 
@@ -88,7 +88,7 @@ module.exports = {
 					.setDescription(descript)
 					.setAuthor({
 						name: `poll created by ${interaction.member.displayName}`,
-						iconURL: interaction.user.displayAvatarURL({ size: 256 })})
+						iconURL: interaction.user.displayAvatarURL({ size: 256 }) })
 					.setColor(0x466df1)
 					.setImage(`attachment://${file.name}`)
 					.setFooter({ text: `Voting options are listed below. Only your latest vote is counted.` });
@@ -115,7 +115,7 @@ module.exports = {
 					.setDescription(descript)
 					.setAuthor({
 						name: `poll created by ${interaction.member.displayName}`,
-						iconURL: interaction.user.displayAvatarURL({ size: 256 })})
+						iconURL: interaction.user.displayAvatarURL({ size: 256 }) })
 					.setColor(0x466df1)
 					.setFooter({ text: `Only your latest vote is counted.` });
 					diag && console.log(`DIAG  |  text poll detected, voting embed sent`);

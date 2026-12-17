@@ -17,7 +17,7 @@ module.exports = {
 			userId: u.id,
 			guildId: interaction.guild.id,
 		};
-		const channelUnlocks = [ 6, 9, 4, 3, 1 ];
+		const channelUnlocks = [6, 9, 4, 3, 1];
 
 		try {
 			const level = await Level.findOne(query);
@@ -52,7 +52,7 @@ module.exports = {
 
 			} else {
 				console.log(`${timestamp()} DATABASE ___ creating new entry for ${uName}`);
-				//create new level
+				// create new level
 				const newLevel = new Level({
 					userId: u.id,
 					guildId: interaction.guild.id,

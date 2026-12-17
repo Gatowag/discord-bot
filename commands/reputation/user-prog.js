@@ -24,7 +24,7 @@ module.exports = {
 			guildId: interaction.guild.id,
 		};
 
-		const channelUnlocks = [ 6, 9, 4, 3, 1 ];
+		const channelUnlocks = [6, 9, 4, 3, 1];
 
 		try {
 			const level = await Level.findOne(query);
