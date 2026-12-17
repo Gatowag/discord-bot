@@ -65,7 +65,6 @@ async function apodEmbed(dateIn, rand) {
 			// sending a different message if the post is not an image & copyrighted
 			} else {
 				let urlClean;
-				let embed = new EmbedBuilder()
 				if (data.url.indexOf('youtube.com/embed') != -1) {
 					const IDstart = data.url.lastIndexOf('/') + 1;
 					const IDend = data.url.indexOf('?');
@@ -76,6 +75,7 @@ async function apodEmbed(dateIn, rand) {
 					};
 
 				} else { urlClean = data.url; };
+				const embed = new EmbedBuilder()
 					.setTitle(data.title)
 					.setDescription(data.explanation)
 					.setURL(data.permalink)
