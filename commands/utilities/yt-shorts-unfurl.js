@@ -4,7 +4,7 @@ const timestamp = require('../../utils/timestamp');
 module.exports = {
 	deleted: false,
 	data: new SlashCommandBuilder()
-	.setName('yt-shorts-unfurl')
+		.setName('yt-shorts-unfurl')
 		.setDescription('Convert a youtube shorts link to a regular youtube link.')
 		.addStringOption((option) =>
 			option
@@ -16,9 +16,8 @@ module.exports = {
 				.setName('lengthy')
 				.setDescription('returns non-shortened link if set to true')
 				.setRequired(false)),
-	
 	run: ({ interaction }) => {
-		
+
 		const u = interaction.member.displayName;
 		const link = interaction.options.get('link').value;
 		const long = interaction.options.get('lengthy')?.value;

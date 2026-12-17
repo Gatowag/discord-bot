@@ -7,14 +7,13 @@ const progressBar = require('../../utils/repProgress');
 module.exports = {
 	deleted: false,
 	data: new SlashCommandBuilder()
-	.setName('user-progress')
+		.setName('user-progress')
 		.setDescription('Check another user\'s reputation stats.')
 		.addUserOption(option =>
 			option
 				.setName('user')
 				.setDescription('the user whose stats you\'re checking')
 				.setRequired(true)),
-	
 	run: async ({ interaction }) => {
 
 		const userVal = interaction.options.get('user').value;
@@ -52,7 +51,7 @@ module.exports = {
 						value: `${u}: ${u.id}`,
 						inline: false,
 					});
-	
+
 				interaction.reply({
 					embeds: [embed],
 					ephemeral: false
@@ -69,13 +68,13 @@ module.exports = {
 				});
 
 				await newLevel.save();
-				
+
 				interaction.reply({
 					content: `${u.displayName} did not have progression established. They have now been initialized.`,
 					ephemeral: false
 				});
 			};
-			
+
 
 		} catch (error) {
 			console.log(`${timestamp()} ERROR >!< couldn't determine ${u.displayName}'s progress: ${error}`);

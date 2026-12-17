@@ -40,14 +40,14 @@ module.exports = {
 			option
 				.setName('image')
 				.setDescription('upload an image attachment?')),
-	
+
 	/**
 	 * 
 	 * @param {Object} param0
 	 * @param {ChatInputCommandInteraction} param0.interaction 
 	 */
-	
 	run: async ({ interaction }) => {
+
 		const u = interaction.member.displayName;
 		diag && console.log(`\nDIAG  ▢  new poll started`);
 
@@ -70,7 +70,7 @@ module.exports = {
 			let pollPrompt, pollVoting, embedPrompt, embedVoting, descript;
 
 			diag && console.log(`DIAG  |  inputs and variables assigned`);
-			
+
 			// attach extra info to description field, if present
 			if (info) {
 				descript = `## ${question}\n${info}`
@@ -92,24 +92,24 @@ module.exports = {
 					.setColor(0x466df1)
 					.setImage(`attachment://${file.name}`)
 					.setFooter({ text: `Voting options are listed below. Only your latest vote is counted.` });
-				
+
 				// send msg with fully-formed image/prompt embed and another msg as placeholder for voting
 				pollPrompt = await interaction.channel.send({ embeds: [embedPrompt], files: [file] });
 				pollVoting = await interaction.channel.send({ embeds: [new EmbedBuilder()
 					.setDescription('Creating poll, please wait...')] });
-				
+
 				// start building the voting embed
 				embedVoting = new EmbedBuilder()
 					.setColor(0x466df1);
-				
 					diag && console.log(`DIAG  |  image poll detected, both embeds sent, image embed complete`);
-				
+
+
 			// run as text poll (1 embed)
 			} else {
 				// send msg as placeholder for voting
 				pollVoting = await interaction.channel.send({ embeds: [new EmbedBuilder()
 					.setDescription('Creating poll, please wait...')] });
-				
+
 				// start building the voting embed, populate with prompt info
 				embedVoting = new EmbedBuilder()
 					.setDescription(descript)
@@ -118,8 +118,8 @@ module.exports = {
 						iconURL: interaction.user.displayAvatarURL({ size: 256 })})
 					.setColor(0x466df1)
 					.setFooter({ text: `Only your latest vote is counted.` });
-				
 					diag && console.log(`DIAG  |  text poll detected, voting embed sent`);
+
 			};
 
 			// fill data in the poll schema to ready for database
@@ -158,7 +158,7 @@ module.exports = {
 			};
 
 			diag && console.log(`DIAG  |  buttons created`);
-			
+
 			// update the voting message with the completed embed and buttons
 			await pollVoting.edit({ embeds: [embedVoting], components: [buttonRow] });
 

@@ -89,7 +89,6 @@ module.exports = {
 					option
 						.setName('author')
 						.setDescription('the platform you\'re sending people to'))),
-	
 	run: async ({ interaction }) => {
 
 		const u = interaction.member.displayName;
@@ -110,7 +109,6 @@ module.exports = {
 			const eAuthor = {
 				name: interaction.options.get('author')?.value,
 			};
-				
 			//changes based on type of post
 			let typeColor;
 			if (eType === false) {
@@ -136,7 +134,7 @@ module.exports = {
 					value: eDuration,
 					inline: true,
 				});
-			
+
 			if (eAuthor.name == 'youtube') {
 				eAuthor.url = 'https://youtube.com/emergentbeacon';
 				embed.setAuthor(eAuthor);

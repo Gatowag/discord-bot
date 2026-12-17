@@ -35,12 +35,12 @@ module.exports = {
 		];
 
 		const query = {
-				userId: userVal,
-				guildId: interaction.guild.id,
+			userId: userVal,
+			guildId: interaction.guild.id,
 		};
-		
+
 		try {
-			
+
 			const level = await Level.findOne(query);
 			const oldLvl = level.level;
 
@@ -80,7 +80,7 @@ module.exports = {
 					rep: 1,
 					level: amount,
 				});
-	
+
 				await newLevel.save();
 
 				interaction.reply({

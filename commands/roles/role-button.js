@@ -19,7 +19,6 @@ module.exports = {
 				.setName('label')
 				.setDescription('text that displays on the button')
 				.setRequired(false)),
-	
 	run: async ({ interaction }) => {
 		try {
 			// declares user input
@@ -35,14 +34,14 @@ module.exports = {
 				.setCustomId(`role.${role.id}`)
 				.setLabel(`${label}`)
 				.setStyle(ButtonStyle.Success);
-		
+
 			// if not provided, updates text on the button to this
 			if (!label) {
 				diag && console.log(`${timestamp()} DIAG  |  no label entered`);
 				button.setLabel(`${role.name}`);
 				diag && console.log(`${timestamp()} DIAG  |  set default label`);
 			};
-				
+
 			// create button row in post
 			const buttonRow = new ActionRowBuilder()
 				.addComponents(

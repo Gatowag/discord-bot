@@ -27,12 +27,11 @@ module.exports = {
 		const u = interaction.member.displayName;
 
 		const query = {
-				userId: userVal,
-				guildId: interaction.guild.id,
+			userId: userVal,
+			guildId: interaction.guild.id,
 		};
-				
+
 		try {
-			
 			const level = await Level.findOne(query);
 			const oldRep = level.rep;
 			const newRep = oldRep + amount;
@@ -56,14 +55,14 @@ module.exports = {
 			// if (!level)
 			else {
 				console.log(`${timestamp()} DATABASE ___ creating new entry for ${u}`);
-				
+
 				const newLevel = new Level({
 					userId: userVal,
 					guildId: interaction.guild.id,
 					rep: 1,
 					level: amount,
 				});
-	
+
 				await newLevel.save();
 
 				interaction.reply({
@@ -75,7 +74,5 @@ module.exports = {
 		} catch (error) {
 			console.log(`${timestamp()} ERROR >!< couldn't adjust ${userName.displayName}'s reputation amount: ${error}`);
 		}
-
-
 	},
 };
