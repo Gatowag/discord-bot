@@ -24,7 +24,7 @@ module.exports = {
 		try {
 			// declares user input
 			const role = interaction.options.getRole('role');
-			let label = interaction.options.get('label')?.value;
+			const label = interaction.options.get('label')?.value;
 
 			diag && console.log(`${timestamp()} DIAG  ▢  creating role button`);
 			diag && console.log(`${timestamp()} DIAG  |  label1 input: ${label}`);

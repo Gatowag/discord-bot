@@ -51,8 +51,8 @@ module.exports = {
 				const newLvl = level.level;
 
 				if (oldLvl < 5 && newLvl < 5) {
-					let oldRole = interaction.guild.roles.cache.get(roleIDs[oldLvl]);
-					let newRole = interaction.guild.roles.cache.get(roleIDs[level.level]);
+					const oldRole = interaction.guild.roles.cache.get(roleIDs[oldLvl]);
+					const newRole = interaction.guild.roles.cache.get(roleIDs[level.level]);
 
 					userName.roles.add(newRole);
 					userName.roles.remove(oldRole);

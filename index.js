@@ -16,10 +16,10 @@ const client = new Client({
 (async () => {
 	// timestamp logging variables
 	const timezoneOffset = -6;
-	let dBase = new Date();
+	const dBase = new Date();
 	dBase.setHours(dBase.getHours() + timezoneOffset);
-	let d = dBase.toISOString();
-	let timestamp = `${d.slice(0, 10)} | ${d.slice(11, 19)} |`;
+	const d = dBase.toISOString();
+	const timestamp = `${d.slice(0, 10)} | ${d.slice(11, 19)} |`;
 
 	try {
 		await mongoose.connect(process.env.MONGODB_URI);

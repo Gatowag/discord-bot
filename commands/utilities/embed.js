@@ -96,7 +96,7 @@ module.exports = {
 
 		try {
 			// notifies user "<application> is thinking..." and prevents error message that application did not respond
-			let loading = await interaction.deferReply();
+			const loading = await interaction.deferReply();
 
 			//get inputs
 			const eTitle = interaction.options.get('title').value;
@@ -107,7 +107,7 @@ module.exports = {
 			const file = await interaction.options.getAttachment('image');
 			const eType = interaction.options.get('public').value;
 			let eLevel = interaction.options.get('patron-level')?.value;
-			let eAuthor = {
+			const eAuthor = {
 				name: interaction.options.get('author')?.value,
 			};
 				

@@ -47,7 +47,7 @@ async function apodEmbed(dateIn, rand) {
 			// checks if the post type is image & copyrighted
 			if (data.media_type === 'image') {
 				const file = new AttachmentBuilder(`${data.url}`);
-				let embed = new EmbedBuilder()
+				const embed = new EmbedBuilder()
 					.setTitle(data.title)
 					.setURL(permaLink)
 					.setDescription(data.explanation)
@@ -91,7 +91,7 @@ async function apodEmbed(dateIn, rand) {
 
 			console.log(`${timestamp()} APOD  ▢  no copyright found, video type`);
 
-			let embed = new EmbedBuilder()
+			const embed = new EmbedBuilder()
 				.setTitle(data.title)
 				.setURL(permaLink)
 				.setDescription(data.explanation)
@@ -113,7 +113,7 @@ async function apodEmbed(dateIn, rand) {
 			console.log(`${timestamp()} APOD  ▢  no copyright found, image type`);
 			const file = new AttachmentBuilder(`${data.url}`);
 
-			let embed = new EmbedBuilder()
+			const embed = new EmbedBuilder()
 				.setTitle(data.title)
 				.setURL(permaLink)
 				.setDescription(data.explanation)

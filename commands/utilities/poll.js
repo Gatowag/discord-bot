@@ -53,15 +53,15 @@ module.exports = {
 
 		try {
 			// notifies user "<application> is thinking..." and prevents error message that application did not respond
-			let loading = await interaction.deferReply({ ephemeral: true });
+			const loading = await interaction.deferReply({ ephemeral: true });
 
 			diag && console.log(`DIAG  |  init reply sent`);
 
 			// get inputs
 			let c1 = interaction.options.get('choice1')?.value;
 			let c2 = interaction.options.get('choice2')?.value;
-			let c3 = interaction.options.get('choice3')?.value;
-			let c4 = interaction.options.get('choice4')?.value;
+			const c3 = interaction.options.get('choice3')?.value;
+			const c4 = interaction.options.get('choice4')?.value;
 			const file = await interaction.options.getAttachment('image');
 			const question = interaction.options.get('question').value;
 			const info = interaction.options.get('info')?.value;
@@ -137,12 +137,12 @@ module.exports = {
 
 			// prep for button creation
 			const optionArr = [c1, c2, c3, c4];
-			let buttonArr = [];
-			let buttonRow = new ActionRowBuilder();
+			const buttonArr = [];
+			const buttonRow = new ActionRowBuilder();
 
 			// run through each provided vote option, build a button for it, add a field in the voting embed
 			for (c = 0; optionArr[c]; c++) {
-				let d = c + 1;
+				const d = c + 1;
 				buttonArr[c] = new ButtonBuilder()
 					.setLabel(`${d}`)
 					.setStyle(ButtonStyle.Primary)
