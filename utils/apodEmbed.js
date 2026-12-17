@@ -37,6 +37,7 @@ async function apodEmbed(dateIn, rand) {
 		diagnostics && console.log('DIAG  |  parsing NASA API info');
 
 
+		const imageFile = data.hdurl.slice(data.hdurl.lastIndexOf('/') + 1);
 
 		// code adapted from Raxlitude's Discord Daily NASA APOD Posts on Autocode
 		// checks if `copyright` field is present in the JSON data - if, then includes `footer` field of embed to display copyright holder(s)
@@ -46,12 +47,12 @@ async function apodEmbed(dateIn, rand) {
 
 			// checks if the post type is image & copyrighted
 			if (data.media_type === 'image') {
-				const file = new AttachmentBuilder(`${data.url}`);
+				const file = new AttachmentBuilder(`${data.hdurl}`);
 				const embed = new EmbedBuilder()
 					.setTitle(data.title)
 					.setDescription(data.explanation)
-					.setImage(`attachment://${data.url.slice(data.url.lastIndexOf("/") + 1)}`)
 					.setURL(data.permalink)
+					.setImage(`attachment://${imageFile}`)
 					.setColor(typeC)
 					.setFooter({ text: `©️ ${data.copyright.trim().replaceAll(' ,',',')}\n${data.date}${typeF}` }); // please keep this due to NASA's restrictions
 				
@@ -71,8 +72,8 @@ async function apodEmbed(dateIn, rand) {
 				let embed = new EmbedBuilder()
 					.setTitle(data.title)
 					.setDescription(data.explanation)
-					.setImage(`${data.thumbnail_url}`)
 					.setURL(data.permalink)
+					.setImage(`attachment://${imageFile}`)
 					.setColor(typeC)
 					.addFields({
 						name: 'Discord doesn\'t allow videos in rich embeds, so click through to check it out.',
@@ -93,8 +94,8 @@ async function apodEmbed(dateIn, rand) {
 			const embed = new EmbedBuilder()
 				.setTitle(data.title)
 				.setDescription(data.explanation)
-				.setImage(`${data.thumbnail_url}`)
 				.setURL(data.permalink)
+				.setImage(`attachment://${imageFile}`)
 				.setColor(typeC)
 				.addFields({
 					name: 'Discord doesn\'t allow videos in rich embeds, so click through to check it out.',
@@ -115,8 +116,8 @@ async function apodEmbed(dateIn, rand) {
 			const embed = new EmbedBuilder()
 				.setTitle(data.title)
 				.setDescription(data.explanation)
-				.setImage(`attachment://${data.url.slice(data.url.lastIndexOf("/") + 1)}`)
 				.setURL(data.permalink)
+				.setImage(`attachment://${imageFile}`)
 				.setColor(typeC)
 				.setFooter({ text: `${data.date}${typeF}` });
 
