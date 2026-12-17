@@ -33,7 +33,6 @@ async function apodEmbed(dateIn, rand) {
 		let apodResponse = await request(`https://api.nasa.gov/planetary/apod?api_key=${process.env.NASA_API}${dateOut}&thumbs=True`);
 
 		let data = await apodResponse.body.json();
-		let permaLink = `https://apod.nasa.gov/apod/ap${data.date.slice(2, 4) + data.date.slice(5, 7) + data.date.slice(8)}.html`;
 		diagnostics && console.log('DIAG  |  requesting NASA API info');
 		diagnostics && console.log('DIAG  |  parsing NASA API info');
 
@@ -50,9 +49,9 @@ async function apodEmbed(dateIn, rand) {
 				const file = new AttachmentBuilder(`${data.url}`);
 				const embed = new EmbedBuilder()
 					.setTitle(data.title)
-					.setURL(permaLink)
 					.setDescription(data.explanation)
 					.setImage(`attachment://${data.url.slice(data.url.lastIndexOf("/") + 1)}`)
+					.setURL(data.permalink)
 					.setColor(typeC)
 					.setFooter({ text: `©️ ${data.copyright.trim().replaceAll(' ,',',')}\n${data.date}${typeF}` }); // please keep this due to NASA's restrictions
 				
@@ -71,9 +70,9 @@ async function apodEmbed(dateIn, rand) {
 				else { urlClean = data.url };
 				let embed = new EmbedBuilder()
 					.setTitle(data.title)
-					.setURL(permaLink)
 					.setDescription(data.explanation)
 					.setImage(`${data.thumbnail_url}`)
+					.setURL(data.permalink)
 					.setColor(typeC)
 					.addFields({
 						name: 'Discord doesn\'t allow videos in rich embeds, so click through to check it out.',
@@ -93,9 +92,9 @@ async function apodEmbed(dateIn, rand) {
 
 			const embed = new EmbedBuilder()
 				.setTitle(data.title)
-				.setURL(permaLink)
 				.setDescription(data.explanation)
 				.setImage(`${data.thumbnail_url}`)
+				.setURL(data.permalink)
 				.setColor(typeC)
 				.addFields({
 					name: 'Discord doesn\'t allow videos in rich embeds, so click through to check it out.',
@@ -115,9 +114,9 @@ async function apodEmbed(dateIn, rand) {
 
 			const embed = new EmbedBuilder()
 				.setTitle(data.title)
-				.setURL(permaLink)
 				.setDescription(data.explanation)
 				.setImage(`attachment://${data.url.slice(data.url.lastIndexOf("/") + 1)}`)
+				.setURL(data.permalink)
 				.setColor(typeC)
 				.setFooter({ text: `${data.date}${typeF}` });
 
