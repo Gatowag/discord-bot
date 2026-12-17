@@ -65,14 +65,17 @@ async function apodEmbed(dateIn, rand) {
 			// sending a different message if the post is not an image & copyrighted
 			} else {
 				let urlClean;
-				if (data.url.indexOf("youtube.com/embed") != -1) {
-					if (IDend == -1) { urlClean = `https://youtu.be/${data.url.slice(IDstart)}` }
-					else { urlClean = `https://youtu.be/${data.url.slice(IDstart, IDend)}` };
-				}
-				else { urlClean = data.url };
 				let embed = new EmbedBuilder()
+				if (data.url.indexOf('youtube.com/embed') != -1) {
 					const IDstart = data.url.lastIndexOf('/') + 1;
 					const IDend = data.url.indexOf('?');
+					if (IDend == -1) {
+						urlClean = `https://youtu.be/${data.url.slice(IDstart)}`;
+					} else {
+						urlClean = `https://youtu.be/${data.url.slice(IDstart, IDend)}`;
+					};
+
+				} else { urlClean = data.url; };
 					.setTitle(data.title)
 					.setDescription(data.explanation)
 					.setURL(data.permalink)
