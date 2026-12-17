@@ -11,6 +11,7 @@ async function apodEmbed(dateIn, rand) {
 	diagnostics && console.log('DIAG  ▢  starting apod embed creation');
 	try {
 		let typeF = ' — today\'s post', typeC = 0x0165b3;
+		const tday = new Date(timestamp().slice(0, 10));
 		let dateOut;
 		(!dateIn) ? (dateOut = "") : (dateOut = `&date=${dateIn}`);
 
@@ -20,7 +21,6 @@ async function apodEmbed(dateIn, rand) {
 
 		if (rand) {
 			/* --- */ diagnostics && console.log(`DIAG  |  starting random date generation`);
-			const dEnd = new Date();
 			const dStart = new Date("1995-06-16");
 			let dRand = new Date(+dStart + Math.random() * (dEnd - dStart));
 			let dISO = dRand.toISOString();
