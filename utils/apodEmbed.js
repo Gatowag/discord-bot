@@ -20,9 +20,9 @@ async function apodEmbed(dateIn, rand) {
 		diagnostics && console.log(`DIAG  |  rand: ${rand}`);
 
 		if (rand) {
-			/* --- */ diagnostics && console.log(`DIAG  |  starting random date generation`);
 			const dStart = new Date("1995-06-16");
 			dateOut = `&date=${dISO.slice(0, 10)}`;
+			diagnostics && console.log('DIAG  |  starting random date generation');
 			const dRand = new Date(+dStart + Math.random() * (tday - dStart));
 			const dISO = dRand.toISOString();
 			typeF = ' — random date';
@@ -35,9 +35,12 @@ async function apodEmbed(dateIn, rand) {
 		const apodResponse = await request(`https://science.nasa.gov/wp-json/wp/v2/apod-basic/${dateOut}`);
 		diagnostics && console.log('DIAG  |  parsing NASA API info');
 		const data = await apodResponse.body.json();
+		diagnostics && console.log(`DIAG  |  prepared data from ${data.date}: ${data.title}`);
 
 
+		diagnostics && console.log('DIAG  |  formatting text');
 		const imageFile = data.hdurl.slice(data.hdurl.lastIndexOf('/') + 1);
+		diagnostics && console.log(`DIAG  |  imageFile: ${imageFile}`);
 
 		// code adapted from Raxlitude's Discord Daily NASA APOD Posts on Autocode
 		// checks if `copyright` field is present in the JSON data - if, then includes `footer` field of embed to display copyright holder(s)
