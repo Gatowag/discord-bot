@@ -13,18 +13,18 @@ async function apodEmbed(dateIn, rand) {
 		let typeF = ' — today\'s post', typeC = 0x0165b3;
 		const tday = new Date(timestamp().slice(0, 10));
 		let dateOut;
-		(!dateIn) ? (dateOut = "") : (dateOut = `&date=${dateIn}`);
+		(!dateIn) ? (dateOut = shortenDate(tday.toISOString())) : (dateOut = `${dateIn}`);
 
 		diagnostics && console.log('DIAG  |  date variables declared');
 		diagnostics && console.log(`DIAG  |  dateIn: ${dateIn}`);
 		diagnostics && console.log(`DIAG  |  rand: ${rand}`);
 
 		if (rand) {
-			dateOut = `&date=${dISO.slice(0, 10)}`;
 			diagnostics && console.log('DIAG  |  starting random date generation');
 			const dStart = new Date('1995-06-16');
 			const dRand = new Date(+dStart + Math.random() * (tday - dStart));
 			const dISO = dRand.toISOString();
+			dateOut = `${shortenDate(dISO)}`;
 			typeF = ' — random date';
 			typeC = 0xb65bd8;
 		};
