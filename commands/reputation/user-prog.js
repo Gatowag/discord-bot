@@ -34,7 +34,8 @@ module.exports = {
 					lvl: level.level,
 					threshold: levelScaling(level.level),
 					rep: level.rep,
-					percent: Math.round((level.rep / levelScaling(level.level)) * 100) / 100 };
+					percent: Math.round((level.rep / levelScaling(level.level)) * 100) / 100,
+				};
 				let i = stats.lvl;
 				let unlocksRemain = 0;
 				while (i++ < channelUnlocks.length - 1) {
@@ -54,7 +55,7 @@ module.exports = {
 
 				interaction.reply({
 					embeds: [embed],
-					ephemeral: false
+					ephemeral: false,
 				});
 
 				console.log(`${timestamp()} REP CHECK ___ ${interaction.member.displayName} requested a progression check on ${u.displayName} (${u}).`);
@@ -71,7 +72,7 @@ module.exports = {
 
 				interaction.reply({
 					content: `${u.displayName} did not have progression established. They have now been initialized.`,
-					ephemeral: false
+					ephemeral: false,
 				});
 			};
 
@@ -81,4 +82,4 @@ module.exports = {
 			return;
 		}
 	},
-}
+};

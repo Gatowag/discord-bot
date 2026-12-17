@@ -27,7 +27,8 @@ module.exports = {
 					lvl: level.level,
 					threshold: levelScaling(level.level),
 					rep: level.rep,
-					percent: Math.round((level.rep / levelScaling(level.level)) * 100) / 100 };
+					percent: Math.round((level.rep / levelScaling(level.level)) * 100) / 100,
+				};
 				let i = stats.lvl;
 				let unlocksRemain = 0;
 				while (i++ < channelUnlocks.length - 1) {
@@ -45,7 +46,7 @@ module.exports = {
 
 				interaction.reply({
 					embeds: [embed],
-					ephemeral: true
+					ephemeral: true,
 				});
 
 				console.log(`${timestamp()} REP CHECK ___ ${uName} requested a progression check on themselves.`);
@@ -61,8 +62,8 @@ module.exports = {
 				await newLevel.save();
 
 				interaction.reply({
-					ephemeral: true
 					content: 'You weren\'t in the system, but have now been initialized.',
+					ephemeral: true,
 				});
 			}
 
@@ -70,4 +71,4 @@ module.exports = {
 			console.log(`${timestamp()} ERROR >!< couldn't determine ${uName}'s progress: ${error}`);
 		}
 	},
-}
+};

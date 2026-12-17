@@ -26,11 +26,16 @@ module.exports = {
 		const u = interaction.member.displayName;
 
 		const roleIDs = [
-			'747990765409402960',	//0: sentient being
-			'747991758453080185',	//1: local dignitary
-			'777788958251155497',	//2: planetary diplomat
-			'777789109191835678',	//3: galactic ambassador
-			'777790027525652480'	//4: interdimensional explorer
+			// 0: sentient being
+			'747990765409402960',
+			// 1: local dignitary
+			'747991758453080185',
+			// 2: planetary diplomat
+			'777788958251155497',
+			// 3: galactic ambassador
+			'777789109191835678',
+			// 4: interdimensional explorer
+			'777790027525652480',
 		];
 
 		const query = {
@@ -59,18 +64,17 @@ module.exports = {
 
 				interaction.reply({
 					content: `You've modified ${userName}'s reputation level from ${oldLvl} to ${oldLvl + amount}. Their progress is set to: ${level.rep}/${levelScaling(level.level)}`,
-					ephemeral: false
+					ephemeral: false,
 				});
 				console.log(`${timestamp()} REP MOD ___ ${u} modified ${userName.displayName}'s rep level from ${oldLvl} to ${level.level}. Their progress is set to: ${level.rep}/${levelScaling(level.level)}`);
 
 				await level.save().catch((e) => {
 					console.log(`${timestamp()} ERROR >!< couldn't adjust ${userName.displayName}'s reputation level: ${e}`);
 					return;
-				})
-			}
+				});
 
 			// if (!level)
-			else {
+			} else {
 				console.log(`${timestamp()} DATABASE ___ creating new entry for ${u}`);
 
 				const newLevel = new Level({
@@ -84,7 +88,7 @@ module.exports = {
 
 				interaction.reply({
 					content: `${userName} has been initialized in the database and you've modified their reputation level from 1 to ${amount}. Their progress is set to 1/${levelScaling(level.level)}`,
-					ephemeral: false
+					ephemeral: false,
 				});
 				console.log(`${timestamp()} REP MOD ___ ${u} modified ${userName.displayName}'s rep level from ${oldLvl} to ${level.level}. Their progress is set to: ${level.rep}/${levelScaling(level.level)}`);
 			}

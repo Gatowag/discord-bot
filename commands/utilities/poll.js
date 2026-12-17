@@ -73,13 +73,16 @@ module.exports = {
 
 			// attach extra info to description field, if present
 			if (info) {
-				descript = `## ${question}\n${info}`
+				descript = `## ${question}\n${info}`;
 			} else {
-				descript = `## ${question}`
+				descript = `## ${question}`;
 			};
 
 			// default to yes/no poll if voting options aren't provided
-			if (!c1) { c1 = `Yes`; c2 = `No`; };
+			if (!c1) {
+				c1 = 'Yes';
+				c2 = 'No';
+			};
 
 			// run as image poll (2 embeds)
 			if (file) {
@@ -128,7 +131,7 @@ module.exports = {
 				authorID: interaction.user.id,
 				messageID: pollVoting.id,
 				content: question,
-			})
+			});
 
 			// send data to database
 			await newPoll.save();
@@ -148,7 +151,7 @@ module.exports = {
 					.setStyle(ButtonStyle.Primary)
 					.setCustomId(`poll.${newPoll.pollID}.c${d}`);
 				buttonRow.addComponents(buttonArr[c]);
-				embedVoting.addFields({ name: `${d}: ${optionArr[c]}`, value: pollProgress(0, [0]), inline: false, });
+				embedVoting.addFields({ name: `${d}: ${optionArr[c]}`, value: pollProgress(0, [0]), inline: false });
 			}
 
 			// custom format buttons for a yes/no poll

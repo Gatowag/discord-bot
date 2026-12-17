@@ -12,9 +12,9 @@ async function apodEmbed(dateIn, rand) {
 		let dateOut;
 		(!dateIn) ? (dateOut = "") : (dateOut = `&date=${dateIn}`);
 
-		/* --- */ diagnostics && console.log(`DIAG  |  dateIn: ${dateIn}`);
-		/* --- */ diagnostics && console.log(`DIAG  |  rand: ${rand}`);
 		diagnostics && console.log('DIAG  |  date variables declared');
+		diagnostics && console.log(`DIAG  |  dateIn: ${dateIn}`);
+		diagnostics && console.log(`DIAG  |  rand: ${rand}`);
 
 		if (rand) {
 			/* --- */ diagnostics && console.log(`DIAG  |  starting random date generation`);
@@ -26,12 +26,11 @@ async function apodEmbed(dateIn, rand) {
 			typeF = ' — random date';
 			typeC = 0xb65bd8;
 		};
-		/* --- */ diagnostics && console.log(`DIAG  |  dateOut: ${dateOut}`);
+		diagnostics && console.log(`DIAG  |  dateOut: ${dateOut}`);
 
 		let apodResponse = await request(`https://api.nasa.gov/planetary/apod?api_key=${process.env.NASA_API}${dateOut}&thumbs=True`);
 
 		let data = await apodResponse.body.json();
-		/* --- */ diagnostics && console.log(`DIAG  ↓  creating permalink to post\n`);
 		let permaLink = `https://apod.nasa.gov/apod/ap${data.date.slice(2, 4) + data.date.slice(5, 7) + data.date.slice(8)}.html`;
 		diagnostics && console.log('DIAG  |  requesting NASA API info');
 		diagnostics && console.log('DIAG  |  parsing NASA API info');
@@ -83,7 +82,6 @@ async function apodEmbed(dateIn, rand) {
 
 				console.log(`${timestamp()} APOD  ▢  embed created w/o image but with copyright`);
 				return [embed];
-				
 			}
 
 		// checks if the post type is a video and not copyrighted

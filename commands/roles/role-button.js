@@ -46,7 +46,7 @@ module.exports = {
 			// create button row in post
 			const buttonRow = new ActionRowBuilder()
 				.addComponents(
-					button,);
+					button);
 
 			await interaction.reply({ components: [buttonRow] });
 
@@ -55,5 +55,5 @@ module.exports = {
 		} catch (error) {
 			console.log(`${timestamp()} ERROR >!< role button failed: ${error}`);
 		}
-	}
+	},
 };

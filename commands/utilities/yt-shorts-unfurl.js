@@ -28,13 +28,13 @@ module.exports = {
 			if (long == true) {
 				interaction.reply({
 					content: `https://www.youtube.com/watch?v=${ID}`,
-					ephemeral: true
+					ephemeral: true,
 				});
 				console.log(`${timestamp()} UTIL ___ ${u} converted a YT short link (lengthened)`);
 			} else {
 				interaction.reply({
 					content: `https://youtu.be/${ID}`,
-					ephemeral: true
+					ephemeral: true,
 				});
 				console.log(`${timestamp()} UTIL ___ ${u} converted a YT short link`);
 			};
@@ -43,4 +43,4 @@ module.exports = {
 			console.log(`${timestamp()} ERROR >!< couldn't convert to normal YT link: ${error}`);
 		}
 	},
-}
+};
