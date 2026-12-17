@@ -22,19 +22,19 @@ async function apodEmbed(dateIn, rand) {
 		if (rand) {
 			/* --- */ diagnostics && console.log(`DIAG  |  starting random date generation`);
 			const dStart = new Date("1995-06-16");
-			let dRand = new Date(+dStart + Math.random() * (dEnd - dStart));
-			let dISO = dRand.toISOString();
 			dateOut = `&date=${dISO.slice(0, 10)}`;
+			const dRand = new Date(+dStart + Math.random() * (tday - dStart));
+			const dISO = dRand.toISOString();
 			typeF = ' — random date';
 			typeC = 0xb65bd8;
 		};
 		diagnostics && console.log(`DIAG  |  dateOut: ${dateOut}`);
 
-		let apodResponse = await request(`https://api.nasa.gov/planetary/apod?api_key=${process.env.NASA_API}${dateOut}&thumbs=True`);
 
-		let data = await apodResponse.body.json();
 		diagnostics && console.log('DIAG  |  requesting NASA API info');
+		const apodResponse = await request(`https://science.nasa.gov/wp-json/wp/v2/apod-basic/${dateOut}`);
 		diagnostics && console.log('DIAG  |  parsing NASA API info');
+		const data = await apodResponse.body.json();
 
 
 		const imageFile = data.hdurl.slice(data.hdurl.lastIndexOf('/') + 1);
@@ -63,13 +63,13 @@ async function apodEmbed(dateIn, rand) {
 			} else {
 				let urlClean;
 				if (data.url.indexOf("youtube.com/embed") != -1) {
-					let IDstart = data.url.lastIndexOf("/") + 1;
-					let IDend = data.url.indexOf("?");
 					if (IDend == -1) { urlClean = `https://youtu.be/${data.url.slice(IDstart)}` }
 					else { urlClean = `https://youtu.be/${data.url.slice(IDstart, IDend)}` };
 				}
 				else { urlClean = data.url };
 				let embed = new EmbedBuilder()
+					const IDstart = data.url.lastIndexOf('/') + 1;
+					const IDend = data.url.indexOf('?');
 					.setTitle(data.title)
 					.setDescription(data.explanation)
 					.setURL(data.permalink)
