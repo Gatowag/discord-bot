@@ -66,7 +66,7 @@ for (const folder of eventsFolders) {
 		await mongoose.connect(process.env.MONGODB_URI);
 		console.log(`\n${timestamp} BOOT  ▢  Successfully connected to database.`);
 
-		client.login(process.env.TOKEN);
+		client.login(token);
 		console.log(`${timestamp} BOOT  |  Successfully logged in to Discord.`);
 
 	} catch (error) {
