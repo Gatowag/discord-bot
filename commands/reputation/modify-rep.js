@@ -6,18 +6,18 @@ const timestamp = require('../../utils/timestamp');
 module.exports = {
 	deleted: false,
 	data: new SlashCommandBuilder()
-	.setName('modify-rep')
-	.setDescription('Change a user\'s reputation amount.')
-	.addUserOption(option =>
-		option
-			.setName('user')
-			.setDescription('the user whose level you\'re changing')
-			.setRequired(true))
-	.addNumberOption((option) =>
-		option
-			.setName('amount')
-			.setDescription('how much reputation you want to grant or revoke')
-			.setRequired(true)),
+		.setName('modify-rep')
+		.setDescription('Change a user\'s reputation amount.')
+		.addUserOption(option =>
+			option
+				.setName('user')
+				.setDescription('the user whose level you\'re changing')
+				.setRequired(true))
+		.addNumberOption((option) =>
+			option
+				.setName('amount')
+				.setDescription('how much reputation you want to grant or revoke')
+				.setRequired(true)),
 
 	async execute(interaction) {
 		const userVal = interaction.options.get('user').value;
