@@ -89,8 +89,8 @@ module.exports = {
 					option
 						.setName('author')
 						.setDescription('the platform you\'re sending people to'))),
-	run: async ({ interaction }) => {
 
+	async execute(interaction) {
 		const u = interaction.member.displayName;
 
 		try {

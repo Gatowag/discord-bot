@@ -19,7 +19,8 @@ module.exports = {
 				.setName('label')
 				.setDescription('text that displays on the button')
 				.setRequired(false)),
-	run: async ({ interaction }) => {
+
+	async execute(interaction) {
 		try {
 			// declares user input
 			const role = interaction.options.getRole('role');

@@ -46,8 +46,8 @@ module.exports = {
 	 * @param {Object} param0
 	 * @param {ChatInputCommandInteraction} param0.interaction
 	 */
-	run: async ({ interaction }) => {
 
+	async execute(interaction) {
 		const u = interaction.member.displayName;
 		diag && console.log('\nDIAG  ▢  new poll started');
 

@@ -18,9 +18,8 @@ module.exports = {
 			.setName('amount')
 			.setDescription('how much reputation you want to grant or revoke')
 			.setRequired(true)),
-	
-	run: async ({ interaction }) => {
-		
+
+	async execute(interaction) {
 		const userVal = interaction.options.get('user').value;
 		const userName = await interaction.guild.members.fetch(userVal);
 		const amount = interaction.options.get('amount').value;

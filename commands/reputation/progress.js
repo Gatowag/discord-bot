@@ -9,8 +9,8 @@ module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('progress')
 		.setDescription('Check on your own reputation stats.'),
-	run: async ({ interaction }) => {
 
+	async execute(interaction) {
 		const u = interaction.user;
 		const uName = interaction.member.displayName;
 		const query = {

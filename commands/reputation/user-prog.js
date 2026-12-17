@@ -14,8 +14,8 @@ module.exports = {
 				.setName('user')
 				.setDescription('the user whose stats you\'re checking')
 				.setRequired(true)),
-	run: async ({ interaction }) => {
 
+	async execute(interaction) {
 		const userVal = interaction.options.get('user').value;
 		const u = await interaction.guild.members.fetch(userVal);
 

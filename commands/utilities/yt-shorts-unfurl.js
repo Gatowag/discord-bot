@@ -16,8 +16,8 @@ module.exports = {
 				.setName('lengthy')
 				.setDescription('returns non-shortened link if set to true')
 				.setRequired(false)),
-	run: ({ interaction }) => {
 
+	async execute(interaction) {
 		const u = interaction.member.displayName;
 		const link = interaction.options.get('link').value;
 		const long = interaction.options.get('lengthy')?.value;

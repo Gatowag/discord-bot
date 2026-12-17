@@ -6,8 +6,6 @@ const timestamp = require('../../utils/timestamp');
 module.exports = {
 	deleted: false,
 	data: new SlashCommandBuilder()
-	run: async ({ interaction }) => {
-
 		.setName('modify-level')
 		.setDescription('Change a user\'s reputation level.')
 		.addUserOption(option =>
@@ -21,6 +19,7 @@ module.exports = {
 				.setDescription('how many levels you want to grant or revoke')
 				.setRequired(true)),
 
+	async execute(interaction) {
 		const userVal = interaction.options.get('user').value;
 		const userName = await interaction.guild.members.fetch(userVal);
 		const amount = interaction.options.get('amount').value;
