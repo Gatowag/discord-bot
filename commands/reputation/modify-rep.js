@@ -65,6 +65,7 @@ module.exports = {
 
 				interaction.reply({
 					content: `${userName} has been initialized in the database and you've modified their reputation amount from 1 to ${level.rep}/${levelScaling(level.level)}. They are level ${level.level}.` + defLvlUp,
+					ephemeral: false,
 				});
 				console.log(`${timestamp()} REP MOD ___ ${u} modified ${userName.displayName}'s rep amount from ${oldRep}/${levelScaling(level.level)} to ${level.rep}/${levelScaling(level.level)}. They are level ${level.level}.` + defLvlUp);
 			}
